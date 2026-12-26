@@ -1,0 +1,18 @@
+
+workflows:
+  studyflow-android:
+    name: StudyFlow Android APK
+    max_build_duration: 120
+
+    environment:
+      vars:
+        PROJECT_DIR: StudyFlow
+
+    scripts:
+      - name: Build APK
+        script: |
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
+
+    artifacts:
+      - StudyFlow/app/build/outputs/apk/debug/*.apk
